@@ -1,0 +1,23 @@
+<div class="page-heading">
+  <div><p class="eyebrow">TASKS</p><h1>{{ heading() }}</h1><p class="lead">Capture and organise the things you need to do.</p></div>
+  <div class="actions"><button class="secondary" (click)="rename()">Rename</button><button class="secondary" (click)="deleteTitle()" [disabled]="!canDeleteTitle()">Delete title</button></div>
+</div>
+<div class="panel">
+  <div class="panel-title"><h2>Task list</h2><span class="count">{{ count() }} tasks</span></div>
+  <form class="input-row" (submit)="$event.preventDefault(); addTask(taskInput.value) && (taskInput.value = '')">
+    <label class="sr-only" for="task-input">Task title</label>
+    <input id="task-input" #taskInput placeholder="What do you need to do?" maxlength="120" required>
+    <button class="primary" type="submit">Add task</button>
+    <button class="secondary" type="button" (click)="addExample()">Add example</button>
+  </form>
+  @if (tasks().length) {
+    <ul class="item-list">
+      @for (task of tasks(); track task.id) {
+        <li><div class="list-content"><span class="item-id">#{{ task.id }}</span><div><strong [style.color]="task.title | titleColor">{{ task.title | uppercase }}</strong><small>{{ task.createdAt | date:'mediumDate' }}</small></div></div><button class="secondary small" (click)="removeTask(task.id)" [attr.aria-label]="'Remove ' + task.title">Remove</button></li>
+      }
+    </ul>
+    <div class="panel-footer"><button class="danger" (click)="clearTasks()">Clear all tasks</button></div>
+  } @else {
+    <div class="empty"><span aria-hidden="true">✓</span><h3>No tasks yet</h3><p>Add your first task to get started.</p></div>
+  }
+</div>

@@ -1,0 +1,19 @@
+<header class="masthead">
+  <div class="mast-inner">
+    <a routerLink="/" class="brand" aria-label="TaskFlow home">
+      <span class="brand-icon" aria-hidden="true">✓</span><span>{{ title() }}</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/task" routerLinkActive="active">Tasks</a>
+      <a routerLink="/courses" routerLinkActive="active">Courses</a>
+      <a routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="ghost" type="button" (click)="rename()">Rename</button>
+      <button class="ghost" type="button" (click)="removeTitle()" [disabled]="!renamed()">Delete title</button>
+      @if (!title()) { <button class="ghost" type="button" (click)="restoreTitle()">Restore</button> }
+    </div>
+  </div>
+</header>

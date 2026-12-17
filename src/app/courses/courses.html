@@ -1,0 +1,19 @@
+<div class="page-heading"><div><p class="eyebrow">LEARNING</p><h1>Courses</h1><p class="lead">See the courses that are currently available.</p></div></div>
+<div class="panel">
+  <div class="panel-title"><h2>Available courses</h2><span class="count">{{ availableCourses().length }} available</span></div>
+  <form class="input-row" (submit)="$event.preventDefault(); addCourse(courseInput.value) && (courseInput.value = '')">
+    <label class="sr-only" for="course-input">Course name</label>
+    <input id="course-input" #courseInput required placeholder="Add a course name" maxlength="120">
+    <button class="primary" type="submit">Add course</button>
+  </form>
+  @if (availableCourses().length) {
+    <ul class="item-list">
+      @for (course of availableCourses(); track course.id) {
+        <li><div class="list-content"><span class="course-icon">▤</span><strong>{{ course.name }}</strong></div><span class="status">Available</span></li>
+      }
+    </ul>
+    <div class="panel-footer"><button class="danger" (click)="clearCourses()">Clear courses</button></div>
+  } @else {
+    <div class="empty"><span aria-hidden="true">▤</span><h3>No available courses</h3><p>Add a course above to restart the list.</p></div>
+  }
+</div>

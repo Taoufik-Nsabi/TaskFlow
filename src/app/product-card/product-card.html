@@ -1,0 +1,8 @@
+<article class="panel product">
+  <span class="product-category">{{ product().category }}</span>
+  <h2>{{ product().name }}</h2>
+  <div class="product-bottom">
+    <strong>{{ product().price | number:'1.0-2' }} DH</strong>
+    <button class="primary" (click)="addToCart()">Add to cart</button>
+  </div>
+</article>

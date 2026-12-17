@@ -1,0 +1,11 @@
+<div class="page-heading"><div><p class="eyebrow">STORE</p><h1>Catalogue</h1><p class="lead">Explore products and see your cart update instantly.</p></div></div>
+<section class="cart-summary" aria-live="polite">
+  <div><p>Cart quantity</p><strong>{{ cart.quantity() }} items</strong></div>
+  <div><p>Cart total</p><strong>{{ cart.total() | number:'1.0-2' }} DH</strong></div>
+  <button class="light" [disabled]="cart.quantity() === 0" (click)="cart.clear()">Clear cart</button>
+</section>
+<section class="grid two" aria-label="Products">
+  @for (product of products(); track product.id) {
+    <app-product-card [product]="product"/>
+  }
+</section>
